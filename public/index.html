@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Premium Video Chat</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <div class="app-viewport">
+    <div id="status" class="badge-status">
+      <div class="status-dot"></div>
+      <span id="status-text">Connexion...</span>
+    </div>
+
+    <div class="video-canvas">
+      <video id="remoteVideo" autoplay playsinline class="video-stream fade-out"></video>
+      
+      <div id="loader-screen" class="loader-overlay">
+        <div class="ripple-effect">
+          <i data-lucide="sparkles" class="loader-icon"></i>
+        </div>
+        <p class="loader-label">À la recherche d'une nouvelle connexion...</p>
+      </div>
+      
+      <div class="local-window">
+        <video id="localVideo" autoplay playsinline muted></video>
+      </div>
+    </div>
+
+    <div class="action-bar">
+      <button id="mic" class="circle-btn" aria-label="Toggle Mute">
+        <i data-lucide="mic"></i>
+      </button>
+      
+      <button id="next" class="pill-btn-primary">
+        <span>Suivant</span>
+        <i data-lucide="arrow-right" class="btn-icon"></i>
+      </button>
+
+      <button id="cam" class="circle-btn" aria-label="Toggle Camera">
+        <i data-lucide="video"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
